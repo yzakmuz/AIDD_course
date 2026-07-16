@@ -8,7 +8,8 @@
 `aidd_course` is a freshly bootstrapped **Next.js 16** (App Router) app — **React 19**, **TypeScript 5**, **Tailwind CSS v4**, package-managed with **pnpm**. It is a learning/practice repo (the README notes it's used to practice the branch → PR → merge workflow). There is no real application logic yet: only the default `app/page.tsx`, `app/layout.tsx`, and `app/globals.css`.
 
 Current dev-tooling state:
-- **Linter** — already present: ESLint 9 flat config in `eslint.config.mjs` (`eslint-config-next` core-web-vitals + typescript), with a `"lint": "eslint"` script. Work here is *formalizing and extending*, not adding from scratch.
+
+- **Linter** — already present: ESLint 9 flat config in `eslint.config.mjs` (`eslint-config-next` core-web-vitals + typescript), with a `"lint": "eslint"` script. Work here is _formalizing and extending_, not adding from scratch.
 - **Formatter** — **missing** (no Prettier).
 - **Tests** — **missing entirely** (no runner, no test files).
 - **Unified runner** — **missing**.
@@ -16,11 +17,13 @@ Current dev-tooling state:
 **Goal:** add a formatter, a test framework with one working test (as infrastructure — not comprehensive coverage), tighten the existing linter, and provide a single `check` script that runs everything. Each phase is a clean, self-contained git commit on a new branch so it can become a practice PR.
 
 ### Decisions (already confirmed with the user)
+
 - **Test stack:** Vitest + React Testing Library + jsdom.
 - **Git:** new branch `chore/tooling-setup` off `main`; commit after each phase. The **user opens the PR** (do not push or create a PR).
 - **Runner:** cross-platform npm script (`pnpm check`) — no shell wrapper.
 
 ### Ground rules for the executor
+
 - Use **pnpm** for everything (`pnpm add -D ...`, `pnpm exec ...`). The repo uses pnpm; do not introduce `npm install`/`package-lock.json`.
 - After adding each tool, **actually run it** and confirm it passes before committing.
 - Keep the default landing page working; if the formatter reflows files, that's expected — commit the reflow.
@@ -225,5 +228,6 @@ After all phases, from a clean tree on `chore/tooling-setup`:
 6. `git log --oneline` shows the per-phase commits; working tree is clean.
 
 ## Files created / modified (summary)
+
 - **New:** `.prettierrc.json`, `.prettierignore`, `vitest.config.ts`, `vitest.setup.ts`, `app/page.test.tsx` (plus `CLAUDE.md`, `PLAN.md` already at root)
 - **Modified:** `package.json` (scripts + devDependencies), `eslint.config.mjs` (prettier compat), `pnpm-lock.yaml`, and formatter reflow across existing files
