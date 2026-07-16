@@ -26,11 +26,27 @@ merge) and dev tooling; there is no real product logic yet.
 - `pnpm dev` — dev server
 - `pnpm build` — production build
 - `pnpm lint` — ESLint
+- `pnpm lint:fix` — ESLint with autofix
+- `pnpm format` — Prettier, writes changes
+- `pnpm format:check` — Prettier, check only
+- `pnpm test` — Vitest, single run
+- `pnpm test:watch` — Vitest, watch mode
+- `pnpm typecheck` — `tsc --noEmit`
+- `pnpm check` — typecheck + lint + format:check + test, in that order
 - `pnpm start` — serve the production build
 
-> Note: formatter, tests, `typecheck`, and a unified `check` script are being
-> added per `PLAN.md`. Once implemented, update this section to include:
-> `format` / `format:check`, `test` / `test:watch`, `typecheck`, `check`.
+## Tooling notes
+
+- **Prettier** — config in `.prettierrc.json` (double quotes off, i.e.
+  double-quoted strings; trailing commas), ignores in `.prettierignore`.
+  Uses `prettier-plugin-tailwindcss` to auto-sort Tailwind class lists.
+  `eslint-config-prettier` is appended last in `eslint.config.mjs` so
+  Prettier and ESLint never disagree on formatting.
+- **Vitest** — config in `vitest.config.ts` (jsdom environment, globals
+  on, `vite-tsconfig-paths` so the `@/*` alias resolves in tests).
+  `vitest.setup.ts` wires up `@testing-library/jest-dom` matchers.
+  `tsconfig.json` includes `"types": ["vitest/globals"]` so `describe`
+  / `it` / `expect` typecheck without per-file imports.
 
 ## Conventions
 
