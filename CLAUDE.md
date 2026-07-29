@@ -48,6 +48,13 @@ merge) and dev tooling; there is no real product logic yet.
   `tsconfig.json` includes `"types": ["vitest/globals"]` so `describe`
   / `it` / `expect` typecheck without per-file imports.
 
+## CI
+
+- `.github/workflows/check.yml` — GitHub Actions workflow that runs
+  `pnpm check` on every push to `main` and on all pull requests. Installs
+  dependencies with the `packageManager`-pinned pnpm version via
+  `pnpm/action-setup` + `actions/setup-node`.
+
 ## Conventions
 
 - Conventional Commits.
