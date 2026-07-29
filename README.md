@@ -22,6 +22,16 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Development / Quality checks
+
+Run the full check suite (typecheck, lint, format check, tests) with:
+
+```bash
+pnpm check
+```
+
+Individual scripts are also available: `pnpm lint`, `pnpm format`, `pnpm test`, `pnpm typecheck`. See `CLAUDE.md` for the full list.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
